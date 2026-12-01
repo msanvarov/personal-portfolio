@@ -1,93 +1,8 @@
 {
-  "caption": "Open source",
+  "caption": "AI & open source",
   "heading": "Built in public",
-  "description": "Interactive demos of recent ML papers and Node.js security basics, AI video tooling, a Toronto parking-ticket checker, and visualizations, each with readable source you can run.",
+  "description": "Minimal, runnable recreations of recent LLM papers, each with an interactive demo and a write-up, plus generative-AI tooling. All of it with readable source you can run.",
   "github": "https://github.com/msanvarov",
-  "featured": {
-    "name": "Algo Vision",
-    "description": "Twenty-two interactive visualizations of how things actually compute — from bubble sort to Raft consensus, from Bloom filters to the Bloch sphere. Pause anywhere and read the pseudocode in lockstep.",
-    "live": "https://algo-vision.sal-anvarov.com/",
-    "repo": "https://github.com/msanvarov/algo-vision",
-    "media": "/assets/open-source/algo-vision.webp",
-    "tags": [
-      "TypeScript",
-      "Visualization",
-      "Algorithms"
-    ]
-  },
-  "tools": [
-    {
-      "name": "Reference Packer",
-      "description": "Packs several reference images into one clean sheet per subject for AI video on Higgsfield, lints it for lighting and resolution, and builds the prompt for Seedance, Kling, Wan, Veo or Gemini Omni. Runs entirely in the browser; Python CLI included.",
-      "live": "https://reference-packer.netlify.app/",
-      "repo": "https://github.com/msanvarov/reference-packer",
-      "media": "/assets/open-source/reference-packer.jpg",
-      "post": "seedance-reference-sheets-higgsfield",
-      "tags": [
-        "JavaScript",
-        "Generative AI",
-        "Video"
-      ]
-    },
-    {
-      "name": "Ticket Risk TO",
-      "description": "Tells you how likely you are to get a parking ticket on your Toronto block at the hour you're parking, scored 0–100 from 3.4 million City of Toronto tickets, with quieter times to park instead. Free, no sign-up, installs on your phone.",
-      "live": "https://toronto-parking-risk.netlify.app/",
-      "repo": "https://github.com/msanvarov/toronto-parking-risk",
-      "media": "/assets/open-source/toronto-parking-risk.jpg",
-      "tags": [
-        "TypeScript",
-        "Open data",
-        "PWA"
-      ]
-    }
-  ],
-  "series": {
-    "name": "Node.js security",
-    "description": "Four runnable Node.js repos covering the security basics every backend needs: injection, HTTP hardening, the npm supply chain, and crypto.",
-    "repos": [
-      {
-        "name": "nodejs-injection-defense",
-        "topics": "Command, SQL, path traversal, prototype pollution, ReDoS",
-        "repo": "https://github.com/msanvarov/nodejs-injection-defense",
-        "title": "Injection defense",
-        "post": "nodejs-injection-attacks-and-fixes",
-        "description": "Five classic injection bugs, each with the exploit, the fix and a test that proves it.",
-        "demo": "https://nodejs-injection-defense.netlify.app/",
-        "media": "/assets/open-source/nodejs-injection-defense.jpg"
-      },
-      {
-        "name": "nodejs-http-hardening",
-        "topics": "Headers, body limits, timeouts, rate limiting, CORS, safe errors",
-        "repo": "https://github.com/msanvarov/nodejs-http-hardening",
-        "title": "HTTP hardening",
-        "post": "hardening-a-nodejs-http-server",
-        "description": "A zero-dependency Node.js server that sets safe headers, limits bodies, times out slow clients and rate-limits.",
-        "demo": "https://nodejs-http-hardening.netlify.app/",
-        "media": "/assets/open-source/nodejs-http-hardening.jpg"
-      },
-      {
-        "name": "nodejs-supply-chain-security",
-        "topics": "npm config, CI auditing, install-script scanning, permission model",
-        "repo": "https://github.com/msanvarov/nodejs-supply-chain-security",
-        "title": "Supply-chain security",
-        "post": "npm-supply-chain-defenses",
-        "description": "Safe npm config, CI auditing, an install-script scanner and the Node permission model.",
-        "demo": "https://nodejs-supply-chain-security.netlify.app/",
-        "media": "/assets/open-source/nodejs-supply-chain-security.jpg"
-      },
-      {
-        "name": "nodejs-crypto-secrets",
-        "topics": "Password hashing, tokens, JWTs, encryption, secrets",
-        "repo": "https://github.com/msanvarov/nodejs-crypto-secrets",
-        "title": "Crypto and secrets",
-        "post": "nodejs-crypto-and-secrets-done-right",
-        "description": "Password hashing, secure tokens, JWT checks and AES-GCM encryption with node:crypto.",
-        "demo": "https://nodejs-crypto-secrets.netlify.app/",
-        "media": "/assets/open-source/nodejs-crypto-secrets.jpg"
-      }
-    ]
-  },
   "papersName": "LLM papers, recreated",
   "repos": [
     {
@@ -144,6 +59,33 @@
       "post": "native-sparse-attention-explained",
       "demo": "https://nsa-minimal.netlify.app/",
       "media": "/assets/open-source/nsa-minimal.jpg"
+    }
+  ],
+  "featured": {
+    "name": "Reference Packer",
+    "description": "Packs several reference images into one clean sheet per subject for AI video on Higgsfield, lints it for lighting and resolution, and builds the prompt for Seedance, Kling, Wan, Veo or Gemini Omni. Runs entirely in the browser; Python CLI included.",
+    "live": "https://reference-packer.netlify.app/",
+    "repo": "https://github.com/msanvarov/reference-packer",
+    "media": "/assets/open-source/reference-packer.jpg",
+    "post": "seedance-reference-sheets-higgsfield",
+    "tags": [
+      "JavaScript",
+      "Generative AI",
+      "Video"
+    ]
+  },
+  "tools": [
+    {
+      "name": "Ticket Risk TO",
+      "description": "Tells you how likely you are to get a parking ticket on your Toronto block at the hour you're parking, scored 0–100 from 3.4 million City of Toronto tickets, with quieter times to park instead. Free, no sign-up, installs on your phone.",
+      "live": "https://toronto-parking-risk.netlify.app/",
+      "repo": "https://github.com/msanvarov/toronto-parking-risk",
+      "media": "/assets/open-source/toronto-parking-risk.jpg",
+      "tags": [
+        "TypeScript",
+        "Open data",
+        "PWA"
+      ]
     }
   ]
 }

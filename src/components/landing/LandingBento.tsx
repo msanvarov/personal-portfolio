@@ -353,16 +353,16 @@ const OpenSourceTile = ({ className }: { className?: string }) => {
         title="Built in public"
       />
       <StaggerList className="mt-4 flex flex-col gap-2">
-        <RepoRow
-          href={os.featured.live}
-          name={os.featured.name}
-          meta={
-            <span className="flex items-center gap-1.5">
-              <span className="size-1.5 rounded-full bg-emerald-400" /> Live
-            </span>
-          }
-        />
-        {os.tools.map((tool) => (
+        {os.repos.map((repo) => (
+          <RepoRow
+            key={repo.name}
+            href={repo.repo}
+            name={repo.name}
+            meta={<span className="font-mono">{repo.arxiv}</span>}
+            mono
+          />
+        ))}
+        {[os.featured, ...os.tools].map((tool) => (
           <RepoRow
             key={tool.name}
             href={tool.live}
@@ -372,24 +372,6 @@ const OpenSourceTile = ({ className }: { className?: string }) => {
                 <span className="size-1.5 rounded-full bg-emerald-400" /> Live
               </span>
             }
-          />
-        ))}
-        {os.series.repos.map((repo) => (
-          <RepoRow
-            key={repo.name}
-            href={repo.repo}
-            name={repo.name}
-            meta="Node.js"
-            mono
-          />
-        ))}
-        {os.repos.map((repo) => (
-          <RepoRow
-            key={repo.name}
-            href={repo.repo}
-            name={repo.name}
-            meta={<span className="font-mono">{repo.arxiv}</span>}
-            mono
           />
         ))}
       </StaggerList>

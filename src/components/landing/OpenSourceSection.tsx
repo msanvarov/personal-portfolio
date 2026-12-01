@@ -49,8 +49,8 @@ const Intro = ({ className }: { className?: string }) => (
   </div>
 );
 
-type Featured = typeof os.featured & { post?: string };
-/** Live projects shown as large cards: Algo Vision, then the tools. */
+type Featured = Omit<typeof os.featured, 'post'> & { post?: string };
+/** Live projects shown as large cards, generative-AI tooling first. */
 const FEATURED: Featured[] = [os.featured, ...os.tools];
 
 const FeaturedCard = ({
@@ -148,26 +148,16 @@ type Card = {
 
 type Group = { name: string; cards: Card[] };
 
-/** Paper recreations and the Node.js security repos, each shown as one deck. */
-const GROUPS: Group[] = [
-  {
-    name: os.papersName,
-    cards: os.repos.map((r) => ({
-      ...r,
-      title: r.paper,
-      kicker: r.org,
-      badge: `arXiv:${r.arxiv}`,
-    })),
-  },
-  {
-    name: os.series.name,
-    cards: os.series.repos.map((r) => ({
-      ...r,
-      kicker: r.topics,
-      badge: 'Node.js',
-    })),
-  },
-];
+/** The LLM paper recreations, shown as one deck and placed first. */
+const PAPERS: Group = {
+  name: os.papersName,
+  cards: os.repos.map((r) => ({
+    ...r,
+    title: r.paper,
+    kicker: r.org,
+    badge: `arXiv:${r.arxiv}`,
+  })),
+};
 
 const RepoCard = ({
   repo,
@@ -327,7 +317,7 @@ const HorizontalScroller = () => {
   const trackRef = useRef<HTMLDivElement>(null);
   const [distance, setDistance] = useState(0);
   const [active, setActive] = useState(0);
-  const total = GROUPS.length + FEATURED.length;
+  const total = 1 + FEATURED.length;
 
   useLayoutEffect(() => {
     const track = trackRef.current;
@@ -369,15 +359,13 @@ const HorizontalScroller = () => {
           className="flex w-max items-stretch gap-6 px-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]"
         >
           <Intro className="w-[26rem] shrink-0 pr-6" />
+          <CardStack group={PAPERS} className="w-[32rem] shrink-0" />
           {FEATURED.map((f) => (
             <FeaturedCard
               key={f.name}
               item={f}
               className="w-[40rem] shrink-0"
             />
-          ))}
-          {GROUPS.map((g) => (
-            <CardStack key={g.name} group={g} className="w-[32rem] shrink-0" />
           ))}
         </motion.div>
         <div className="mx-auto mt-10 flex w-full max-w-6xl items-center gap-4 px-6">
@@ -403,11 +391,9 @@ const StackedGrid = () => (
     className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6"
   >
     <Intro className="mb-4 md:col-span-2" />
+    <CardStack group={PAPERS} className="md:col-span-2" />
     {FEATURED.map((f) => (
       <FeaturedCard key={f.name} item={f} className="md:col-span-2" />
-    ))}
-    {GROUPS.map((g) => (
-      <CardStack key={g.name} group={g} />
     ))}
   </section>
 );

@@ -381,7 +381,8 @@
       content: '';
       position: absolute;
       inset: 0;
-      z-index: 0;
+      /* Below the content but above the tile's own background (.bento isolates). */
+      z-index: -1;
       pointer-events: none;
       border-radius: inherit;
       opacity: 0;
@@ -396,9 +397,10 @@
       opacity: 1;
     }
   }
+  /* No z-index here: it would make each child a stacking context and trap
+     inner links (z-20) under the tile-wide link overlay (z-10). */
   .bento > * {
     position: relative;
-    z-index: 1;
   }
 
   /* A light beam that travels around a tile's border. */

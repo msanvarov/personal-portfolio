@@ -1,6 +1,6 @@
 # Redesign plan: editorial "Vespra-style" remake
 
-Status: **draft, decisions 1–4 answered; awaiting final sign-off.** Nothing below is implemented yet.
+Status: **approved.** Phase 1 (foundations) done; phases 2–10 not started.
 
 Reference: the Vespra template, home 5 (faton.works/html/vespra/Template/home-5.html).
 Baseline: `master` at 501f87d, which already includes #358 (Built in public refocused on
@@ -30,8 +30,9 @@ Two limits still apply:
 The design language we adopt: very large, heavy grotesk headings with a serif-italic accent
 word; small monospace labels; a warm near-black canvas with cream type and a single accent
 colour (lavender, see section 4); hairline-separated rows; sticky stacked cards; an inverted
-contact panel at the end of the page. The fonts are already loaded by this site (Inter,
-Instrument Serif, JetBrains Mono).
+contact panel at the end of the page. Fonts, palette and type metrics match the template
+exactly (your call: "copy it down to the font"); the one deliberate difference is the
+lavender accent.
 
 ---
 
@@ -188,11 +189,11 @@ and are remapped, so shadcn primitives and any not-yet-migrated page re-skin aut
 
 | Token | Dark (default) | Light | Use |
 |---|---|---|---|
-| `--background` (ink) | `#0D0C0A` | `#EEE7D8` | canvas |
-| `--card` (ink-2) | `#161410` | `#E5DDCB` | raised surfaces, cards |
-| `--foreground` (cream) | `#EEE7D8` | `#0D0C0A` | primary text, display |
-| `--text-2` | `#C8C1B2` | `#3A362F` | body paragraphs |
-| `--muted-foreground` | `#8C8679` | `#6A6458` | mono labels, meta |
+| `--background` (ink) | `#0C0B09` | `#EFE8DA` | canvas |
+| `--card` (ink-2) | `#15130F` | `#F6F1E6` | raised surfaces, cards |
+| `--foreground` (cream) | `#EFE8DA` | `#0C0B09` | primary text, display |
+| `--text-2` | `#C9C2B4` | `#4A463E` | body paragraphs |
+| `--muted-foreground` | `#8B8578` | `#615C52` | mono labels, meta |
 | `--border` (hairline) | cream at 12 % | ink at 12 % | row separators |
 | `--brand` (accent, lavender) | `#A196EC` (unchanged) | `#6D4FD8` (unchanged) | display accent word, dates, icon buttons, ribbon, focus ring |
 | `--brand-foreground` | `#0B0618` | `#FFFFFF` | text on lavender (ribbon, filled icon wells) |
@@ -207,34 +208,38 @@ lavender, so the token name and the DBS Labs tie are unchanged. The reference's 
 and lime are not used. Stack cards alternate between ink, cream and a deep lavender
 surface (`#1B1630` dark, `#E3DEF6` light) where the template uses orange and navy.
 
-Contrast: `#A196EC` on `#0D0C0A` is about 8:1, and `#6D4FD8` on `#EEE7D8` is about 5:1, so
-lavender text passes AA at every size and needs no separate small-text token. Phase 1
-verifies each pair with a contrast checker.
+The dark values are the template's own (`#0C0B09`, `#15130F`, `#EFE8DA`, `#C9C2B4`,
+`#8B8578`); light mode uses the template's inverted cream panel. One adjustment for
+accessibility: light `--muted-foreground` is `#615C52` rather than the template's
+`#6B665C`, which drops below 4.5:1 on the cream secondary surface.
 
-Warm cream next to a cool lavender can look muddy. Phase 1 screenshots decide between the
-warm neutrals above and slightly cooler ones (for example ink `#0C0C0E`, cream
-`#ECEAF0`) before anything else builds on them.
+Contrast (checked in phase 1): every text/surface pair passes AA in both themes. Lavender
+is 7.6:1 on dark ink and 4.6:1 on cream.
+
+Warm vs cool neutrals (phase 1): compared side by side in the browser; the warm palette
+reads cleanly with lavender in both themes, and the cool one is close to the old site, so
+warm it is.
 
 The other lavender extras (`--violet-hue`, `--orchid`, `--indigo-hue`, `--glow`,
 `--gradient-text`) are retired once nothing uses them (phase 9).
 
 ### Type
 
-- **Display sans**: Inter, already loaded. Add weights 800 and 900 and the `opsz` axis to
-  the existing Google Fonts request, so large sizes get Inter's display optical cut. No new
-  font family.
-- **Accent serif italic**: Instrument Serif italic, already loaded (in place of the
-  template's Lora).
-- **Mono**: JetBrains Mono, already loaded.
-- The SF/system stack stays as the body fallback.
+The same Google Fonts request as the template: `Inter:opsz,wght@14..32,100..900`,
+`JetBrains Mono:wght@400;700`, `Lora:ital,wght@0,400..700;1,400..700`.
+- **Display and body**: `'Inter Display', 'Inter', system-ui, …`, the template's stack.
+  Inter's `opsz` axis gives the display cut at large sizes.
+- **Accent serif italic**: Lora italic 400, tracking −0.03em (replaces Instrument Serif,
+  which nothing else used).
+- **Mono**: JetBrains Mono 400/700.
 
 | Utility | Size | Weight | Tracking | Line height |
 |---|---|---|---|---|
-| `text-display-1` (page H1) | `clamp(3.5rem, 13.5vw, 14rem)` | 900 | −0.07em | 0.8 |
-| `text-display-2` (section H2) | `clamp(3rem, 8.5vw, 9rem)` | 900 | −0.065em | 0.85 |
-| `text-display-3` (card H3) | `clamp(2rem, 4.5vw, 5rem)` | 900 | −0.06em | 0.9 |
-| `text-lede` (manifesto) | `clamp(1.75rem, 3.4vw, 3.5rem)` | 600 | −0.035em | 1.05 |
-| `text-label` (mono) | `0.6875rem` | 400 | 0.06em, uppercase | 1.4 |
+| `text-display-1` (page H1) | `clamp(3.5rem, 13.66vw, 14.75rem)` | 900 | −0.075em | 0.78 |
+| `text-display-2` (section H2) | `clamp(3rem, 8.68vw, 9.375rem)` | 900 | −0.07em | 0.82 |
+| `text-display-3` (card H3) | `clamp(2rem, 4.63vw, 5rem)` | 900 | −0.065em | 0.88 |
+| `text-lede` (manifesto) | `clamp(1.75rem, 3.24vw, 3.5rem)` | 600 | −0.035em | 1.05 |
+| `text-label` (mono) | `0.6875rem` | 400 | 0.06em, uppercase | 1.6 |
 | body | `1rem` | 400 | −0.003em | 1.6 |
 
 These are Tailwind v4 `@utility` blocks. Headings become `font-weight: 900` only through
@@ -399,8 +404,8 @@ the menu overlay.
 Dark stays the default and matches the reference. Light mode keeps working by swapping the
 same token set to cream canvas and ink text, with the inverse surfaces (contact panel,
 open accordion row) flipping to ink. `index.html` keeps the no-flash script; `theme-color`
-becomes `#0D0C0A`, plus a `media="(prefers-color-scheme: light)"` variant. If you'd rather
-go dark-only like the reference, see open question 3.
+becomes `#0C0B09`. (No `prefers-color-scheme` variant: the site defaults to dark whatever
+the OS setting, so a light variant would colour the browser bar wrong.)
 
 ## 8. Accessibility
 
@@ -470,9 +475,9 @@ section 10 checks.
 | # | PR | Scope | Notes |
 |---|---|---|---|
 | 0 | Plan | this document | — |
-| 1 | **Foundations** | new tokens in both themes (shadcn names remapped), display, lede and label utilities, the font request (Inter 800/900 + opsz), `theme-color`, skip link, `editorial/` primitives (SectionLabel, DisplayHeading, SectionHeader, Ribbon, PillButton variant) | The whole site re-skins to the new palette and type with no layout change; low-risk first look |
-| 2 | **Chrome** | Header (top bar, meta, full-screen Dialog menu), `ContactPanel` + footer, Layout (full-width gutters, lavender glow removed) | Replaces the floating pill header from the recent PR |
-| 3 | **Landing, part 1** | Hero, Ribbon, About (`ScrollFillText`), Experience (`AccordionRows`) | Bento still renders below the new sections until part 2 |
+| 1 | **Foundations** ✅ | template palette in both themes (shadcn names remapped), display, lede, label and accent-serif utilities, the template's font request (Inter opsz 100–900, Lora, JetBrains Mono), `theme-color`, skip link, pill-shaped buttons | The whole site re-skins with no layout change. The `editorial/` primitives move to phases 2–3, where they are first used, so none ships unused |
+| 2 | **Chrome** | `editorial/` primitives (SectionLabel, DisplayHeading, SectionHeader, PillButton variant), Header (top bar, meta, full-screen Dialog menu), `ContactPanel` + footer, Layout (full-width gutters, lavender glow removed) | Replaces the floating pill header from the recent PR |
+| 3 | **Landing, part 1** | Hero, Ribbon primitive and section, About (`ScrollFillText`), Experience (`AccordionRows`) | Bento still renders below the new sections until part 2 |
 | 4 | **Landing, part 2** | Built in public `StackCards` (#358 order), Selected work rows, Skills, Writing, Studio, Education and Facts; delete `LandingBento` and `OpenSourceSection` | — |
 | 5 | **Bio + Credentials** | both pages on the shared rows and accordion | delete `Timeline`, `ProfileContactCredentialsRow` |
 | 6 | **Portfolio** | list, case study header and footer, `case-study.css` rewrite | check all 7 studies by eye |

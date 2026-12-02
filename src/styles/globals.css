@@ -10,15 +10,17 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  /* Apple system type first (SF Pro on Apple devices), Inter elsewhere. */
+  /* Editorial type, matching the Vespra reference: Inter Display (Inter's
+     opsz axis), Lora italic for accent words, JetBrains Mono for labels. */
   --font-sans:
-    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Helvetica Neue',
-    ui-sans-serif, system-ui, sans-serif;
+    'Inter Display', 'Inter', system-ui, -apple-system, BlinkMacSystemFont,
+    'Helvetica Neue', sans-serif;
   --font-heading:
-    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter',
-    'Helvetica Neue', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'New York', ui-serif, 'Instrument Serif', Georgia, serif;
-  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+    'Inter Display', 'Inter', system-ui, -apple-system, BlinkMacSystemFont,
+    'Helvetica Neue', sans-serif;
+  --font-serif: 'Lora', Georgia, ui-serif, serif;
+  --font-mono:
+    'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, Menlo, monospace;
 
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
@@ -52,7 +54,7 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-  --radius-bento: 1.5rem;
+  --radius-bento: 1.25rem;
 
   /* Apple's standard "ease out" curve for short CSS transitions. */
   --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
@@ -81,96 +83,145 @@
   }
 }
 
-/* Light — Apple light surfaces; purple is an accent, not the theme. */
+/* Light — a cream "paper" canvas with ink type; lavender is the one accent. */
 :root {
   --brand: #6d4fd8;
   --brand-foreground: #ffffff;
-  --brand-soft: #efeef3;
+  --brand-soft: #e6dfcf;
   --violet-hue: #a99ff0;
   --orchid: #b072e0;
   --indigo-hue: #5b5bd6;
-  --background: #f5f5f7;
-  --foreground: #1d1d1f;
-  --card: #ffffff;
-  --card-foreground: #1d1d1f;
-  --popover: #ffffff;
-  --popover-foreground: #1d1d1f;
+  --background: #efe8da;
+  --foreground: #0c0b09;
+  --text-2: #4a463e;
+  --card: #f6f1e6;
+  --card-foreground: #0c0b09;
+  --popover: #f6f1e6;
+  --popover-foreground: #0c0b09;
   --primary: #6d4fd8;
   --primary-foreground: #ffffff;
-  --secondary: #f2f2f5;
-  --secondary-foreground: #1d1d1f;
-  --muted: #f2f2f5;
-  --muted-foreground: #6e6e73;
-  --accent: #f0eef7;
+  --secondary: #e6dfcf;
+  --secondary-foreground: #0c0b09;
+  --muted: #e6dfcf;
+  --muted-foreground: #615c52;
+  --accent: #e6dfcf;
   --accent-foreground: #4c3a9e;
-  --destructive: #e5484d;
-  --border: rgb(0 0 0 / 0.07);
-  --input: rgb(0 0 0 / 0.1);
+  --destructive: #d93a3f;
+  --border: rgb(12 11 9 / 0.12);
+  --input: rgb(12 11 9 / 0.16);
   --ring: #6d4fd8;
   --radius: 0.75rem;
 
-  --bento-edge: rgb(0 0 0 / 0.06);
-  --bento-edge-hi: rgb(0 0 0 / 0.16);
-  --bento-sheen: rgb(0 0 0 / 0.015);
+  --bento-edge: rgb(12 11 9 / 0.08);
+  --bento-edge-hi: rgb(12 11 9 / 0.18);
+  --bento-sheen: rgb(255 255 255 / 0.35);
   --tile-shadow:
-    0 1px 2px rgb(0 0 0 / 0.04), 0 10px 30px -12px rgb(0 0 0 / 0.1);
+    0 1px 2px rgb(12 11 9 / 0.04), 0 10px 30px -12px rgb(12 11 9 / 0.12);
   --tile-shadow-hover:
-    0 2px 4px rgb(0 0 0 / 0.05), 0 22px 44px -18px rgb(0 0 0 / 0.18);
-  --chip: #f4f4f6;
+    0 2px 4px rgb(12 11 9 / 0.05), 0 22px 44px -18px rgb(12 11 9 / 0.2);
+  --chip: #e9e2d4;
   --gradient-text: linear-gradient(
     120deg,
-    #1d1d1f 0%,
-    #3a3a44 55%,
+    #0c0b09 0%,
+    #4a463e 55%,
     #6d4fd8 115%
   );
   --glow: rgb(109 79 216 / 0.07);
-  --material: rgb(245 245 247 / 0.72);
+  --material: rgb(239 232 218 / 0.72);
 }
 
-/* Dark (default) — near-black canvas, graphite tiles, a lavender accent. */
+/* Dark (default) — warm near-black ink, cream type, a lavender accent. */
 .dark {
   --brand: #a196ec;
   --brand-foreground: #0b0618;
-  --brand-soft: #1b1b21;
+  --brand-soft: #1c1a15;
   --violet-hue: #c9c2f5;
   --orchid: #d6a8f0;
   --indigo-hue: #818cf8;
-  --background: #050506;
-  --foreground: #f5f5f7;
-  --card: #0e0e11;
-  --card-foreground: #f5f5f7;
-  --popover: #141418;
-  --popover-foreground: #f5f5f7;
+  --background: #0c0b09;
+  --foreground: #efe8da;
+  --text-2: #c9c2b4;
+  --card: #15130f;
+  --card-foreground: #efe8da;
+  --popover: #1a1813;
+  --popover-foreground: #efe8da;
   --primary: #a196ec;
   --primary-foreground: #0b0618;
-  --secondary: #17171c;
-  --secondary-foreground: #f5f5f7;
-  --muted: #17171c;
-  --muted-foreground: #8e8e96;
-  --accent: #1b1b21;
+  --secondary: #1c1a16;
+  --secondary-foreground: #efe8da;
+  --muted: #1c1a16;
+  --muted-foreground: #8b8578;
+  --accent: #1c1a15;
   --accent-foreground: #e4e0fb;
   --destructive: #ff6369;
-  --border: rgb(255 255 255 / 0.07);
-  --input: rgb(255 255 255 / 0.1);
+  --border: rgb(239 232 218 / 0.12);
+  --input: rgb(239 232 218 / 0.16);
   --ring: #a196ec;
 
-  --bento-edge: rgb(255 255 255 / 0.06);
-  --bento-edge-hi: rgb(255 255 255 / 0.16);
-  --bento-sheen: rgb(255 255 255 / 0.02);
+  --bento-edge: rgb(239 232 218 / 0.07);
+  --bento-edge-hi: rgb(239 232 218 / 0.18);
+  --bento-sheen: rgb(239 232 218 / 0.02);
   --tile-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.04), 0 0 0 1px rgb(255 255 255 / 0.05);
+    inset 0 1px 0 rgb(239 232 218 / 0.04), 0 0 0 1px rgb(239 232 218 / 0.06);
   --tile-shadow-hover:
-    inset 0 1px 0 rgb(255 255 255 / 0.07), 0 0 0 1px rgb(255 255 255 / 0.12),
+    inset 0 1px 0 rgb(239 232 218 / 0.07), 0 0 0 1px rgb(239 232 218 / 0.14),
     0 20px 50px -24px rgb(0 0 0 / 0.6);
-  --chip: #151518;
+  --chip: #1c1a16;
   --gradient-text: linear-gradient(
     120deg,
-    #ffffff 0%,
-    #d9d9de 50%,
+    #efe8da 0%,
+    #c9c2b4 50%,
     #b3abef 115%
   );
   --glow: rgb(161 150 236 / 0.07);
-  --material: rgb(5 5 6 / 0.7);
+  --material: rgb(12 11 9 / 0.72);
+}
+
+/* ── Editorial type scale ──────────────────────────────────────────
+   Heavy, tightly tracked display sizes; fluid so they need no breakpoint
+   overrides. Tailwind only emits the ones a component actually uses. */
+@utility text-display-1 {
+  font-family: var(--font-heading);
+  font-size: clamp(3.5rem, 13.66vw, 14.75rem);
+  font-weight: 900;
+  letter-spacing: -0.075em;
+  line-height: 0.78;
+}
+@utility text-display-2 {
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, 8.68vw, 9.375rem);
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  line-height: 0.82;
+}
+@utility text-display-3 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4.63vw, 5rem);
+  font-weight: 900;
+  letter-spacing: -0.065em;
+  line-height: 0.88;
+}
+@utility text-lede {
+  font-size: clamp(1.75rem, 3.24vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+/* Small uppercase mono label: nav, section indices, metadata. */
+@utility text-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+/* The serif-italic accent word inside a display heading. */
+@utility text-accent-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  color: var(--brand);
 }
 
 @layer base {
@@ -189,7 +240,6 @@
     @apply min-h-dvh bg-background text-foreground;
     overflow-x: clip;
     text-rendering: optimizeLegibility;
-    letter-spacing: -0.003em;
     /* Ease light↔dark changes instead of a hard brightness jump. */
     transition:
       background-color 300ms var(--ease-apple),
@@ -287,7 +337,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border-radius: 0.9rem;
+    border-radius: 9999px;
     background: linear-gradient(
       180deg,
       color-mix(in oklab, var(--brand) 85%, white),
@@ -319,7 +369,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border-radius: 0.9rem;
+    border-radius: 9999px;
     background: var(--chip);
     box-shadow: inset 0 0 0 1px var(--bento-edge);
     color: var(--foreground);

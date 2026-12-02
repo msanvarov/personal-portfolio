@@ -1,7 +1,7 @@
 <h1 align="center">Sal's Personal Portfolio Website</h1>
 
 <p align="center">
-  <a href="https://www.sal-anvarov.com/" target="_blank"><img src="./docs/preview.jpg" width="720" alt="Home page of sal-anvarov.com: a dark bento grid with stack, stats, bio, career highlights and studio cards" /></a>
+  <a href="https://www.sal-anvarov.com/" target="_blank"><img src="./docs/preview.jpg" width="720" alt="Home page of sal-anvarov.com: a giant “Sal Anvarov.” headline over a lavender portrait arch, with an intro, quick facts and a skills ribbon" /></a>
 </p>
 
 <p align="center">A modern <a href="https://vitejs.dev" target="_blank" rel="noreferrer noopener">Vite</a> + <a href="https://react.dev" target="_blank" rel="noreferrer noopener">React 18</a> portfolio site by Sal Anvarov. Optionally wired up to <a href="https://www.hotjar.com/" target="_blank" rel="noreferrer noopener">HotJar</a>, <a href="https://tagmanager.google.com/#/home" target="_blank" rel="noreferrer noopener">GTM</a>, and <a href="https://formspree.io/" target="_blank" rel="noreferrer noopener">Formspree</a> via environment variables.
@@ -31,7 +31,7 @@ Table of contents:
 
 Preview: https://www.sal-anvarov.com/
 
-This portfolio site was rebuilt on Vite + React 18 + TypeScript with TanStack Router for client-side routing. Case studies and blog posts live as MDX files under `content/` and are bundled at build time via `@mdx-js/rollup` + `import.meta.glob`. State management is Redux Toolkit with `redux-persist`; styling is SCSS + Bootstrap 5 + Iconoir; animations use Framer Motion + AOS.
+This portfolio site was rebuilt on Vite + React 18 + TypeScript with TanStack Router for client-side routing. Case studies and blog posts live as MDX files under `content/` and are bundled at build time via `@mdx-js/rollup` + `import.meta.glob`. The design is built on the Vespra template (faton.works, used under licence): its stylesheet is ported into `src/styles/vespra.css` on top of Tailwind v4, and its scroll and pointer effects (reveal, text fill, stacking cards, custom cursor, smooth scrolling) live in `src/lib/vespra.ts`. Dark is the default; light mode swaps the ink and paper colours.
 
 All third-party identifiers (Hotjar, GTM, Microsoft Clarity, DebugBear, Formspree, Disqus, Calendly) are read from `VITE_*` environment variables — nothing is hardcoded. Integrations gracefully no-op when their env var is not set.
 
@@ -126,13 +126,13 @@ When the canonical URL changes, update `VITE_SITE_URL` and the hardcoded `https:
 │   └── posts/            # blog MDX entries
 ├── public/               # static assets served from /
 ├── src/
-│   ├── components/       # Layout, Header, Footer, BlogNavbar, ...
+│   ├── components/       # Layout, vespra/ (header, menu, footer, blocks), portfolio MDX parts
 │   ├── i18n/             # English copy (JSON)
 │   ├── pages/            # page components (rendered by routes/)
 │   ├── providers/        # ThemeProvider
 │   ├── routes/           # TanStack Router file-based routes
-│   ├── store/            # Redux Toolkit slices + hooks
-│   ├── styles/           # global SCSS (dark + light)
+│   ├── lib/              # vespra.ts: ported template behaviours
+│   ├── styles/           # globals.css (Tailwind), vespra.css (template), case-study.css
 │   ├── utils/            # tracking, content loader, themed assets, SEO
 │   ├── App.tsx
 │   ├── main.tsx

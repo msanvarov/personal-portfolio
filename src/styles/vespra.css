@@ -224,8 +224,8 @@
   .grain { position: fixed; inset: -50%; width: 200%; height: 200%; pointer-events: none; z-index: 150; opacity: .1; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: grain 1.2s steps(6) infinite; }
   @keyframes grain { 0%,100% { transform: translate(0,0); } 20% { transform: translate(-3%,2%); } 40% { transform: translate(2%,-3%); } 60% { transform: translate(-2%,-2%); } 80% { transform: translate(3%,3%); } }
   .read-progress { position: fixed; left: 0; top: 0; height: 3px; width: 100%; z-index: 95; background: var(--sun); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
-  .to-top { position: fixed; right: var(--gutter); bottom: var(--gutter); z-index: 80; width: 54px; height: 54px; border-radius: 50%; background: var(--paper); color: var(--ink); display: grid; place-items: center; font-size: 18px; transform: translateY(140%); transition: transform .5s var(--ease), background .3s; }
-  .to-top.is-on { transform: none; }
+  .to-top { position: fixed; right: var(--gutter); bottom: var(--gutter); z-index: 80; width: 54px; height: 54px; border-radius: 50%; background: var(--paper); color: var(--ink); display: grid; place-items: center; font-size: 18px; transform: translateY(calc(100% + var(--gutter) + 12px)); visibility: hidden; transition: transform .5s var(--ease), background .3s, visibility 0s .5s; }
+  .to-top.is-on { transform: none; visibility: visible; transition: transform .5s var(--ease), background .3s; }
   .to-top:hover { background: var(--sun); }
   .to-top svg { position: absolute; inset: -4px; width: 62px; height: 62px; transform: rotate(-90deg); }
   .to-top circle { fill: none; stroke: var(--sun); stroke-width: 2; stroke-dasharray: 182; stroke-dashoffset: calc(182 - 182 * var(--p, 0)); }

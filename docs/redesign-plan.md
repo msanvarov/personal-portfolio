@@ -1,6 +1,6 @@
 # Redesign plan: editorial "Vespra-style" remake
 
-Status: **draft, awaiting sign-off.** Nothing below is implemented yet.
+Status: **draft, decisions 1–4 answered; awaiting final sign-off.** Nothing below is implemented yet.
 
 Reference: the Vespra template, home 5 (faton.works/html/vespra/Template/home-5.html).
 Baseline: `master` at 501f87d, which already includes #358 (Built in public refocused on
@@ -14,21 +14,24 @@ stays, and every URL stays the same.
 
 ## 1. Licensing
 
-Vespra is a commercial HTML template. **Unless you hold a licence**, the plan is to
-recreate the layout and feel in this repo's own React and Tailwind components and to copy
-nothing from the template: no HTML, CSS, JS, images, illustrations, icons or copy. That is
-the default assumed in the rest of this document.
+Vespra is a commercial HTML template. **You confirmed you hold a licence for it.** That
+lets us follow the template closely, using its measured spacing, type scale and motion
+timings as the spec. We still build everything in this repo's own React and Tailwind
+components and do not drop in the template's HTML, CSS or JS: a second, parallel styling
+system would be hard to maintain and would fight Tailwind and the shadcn tokens.
 
-What we take is the design language, which is generic: very large, heavy grotesk headings
-with a serif-italic accent word; small monospace labels; a warm near-black canvas with
-cream type and one hot accent colour; hairline-separated rows; sticky stacked cards; a cream
-contact panel at the end of the page. The fonts we use are already loaded by this site
-(Inter, Instrument Serif, JetBrains Mono). The colour values below are our own, chosen for
-the same feel and checked for contrast.
+Two limits still apply:
+- **Demo content stays out.** The template's sample name, photos, project images,
+  testimonials and copy are placeholders. Every word and image on the site stays Sal's own.
+- **Check the licence terms before shipping template files.** If we ever want to reuse
+  one of the template's own assets (an SVG, an icon), first confirm the licence tier covers
+  a public personal site. The plan as written does not need any.
 
-If you do hold a licence, that changes little: copying the template's CSS would still
-mean maintaining a second styling system next to Tailwind. We would only use it as a
-closer visual reference.
+The design language we adopt: very large, heavy grotesk headings with a serif-italic accent
+word; small monospace labels; a warm near-black canvas with cream type and a single accent
+colour (lavender, see section 4); hairline-separated rows; sticky stacked cards; an inverted
+contact panel at the end of the page. The fonts are already loaded by this site (Inter,
+Instrument Serif, JetBrains Mono).
 
 ---
 
@@ -191,20 +194,29 @@ and are remapped, so shadcn primitives and any not-yet-migrated page re-skin aut
 | `--text-2` | `#C8C1B2` | `#3A362F` | body paragraphs |
 | `--muted-foreground` | `#8C8679` | `#6A6458` | mono labels, meta |
 | `--border` (hairline) | cream at 12 % | ink at 12 % | row separators |
-| `--accent-hot` | `#FF5124` | `#E2401A` | display accent word, dates, icon buttons, ribbon |
-| `--accent-ink` | `#FF7A55` | `#B8330F` | accent used at small sizes (meets 4.5:1) |
-| `--accent-lime` | `#D9FF45` | `#5C7A00` | status dot or pill only |
+| `--brand` (accent, lavender) | `#A196EC` (unchanged) | `#6D4FD8` (unchanged) | display accent word, dates, icon buttons, ribbon, focus ring |
+| `--brand-foreground` | `#0B0618` | `#FFFFFF` | text on lavender (ribbon, filled icon wells) |
+| status dot | the existing emerald (`emerald-400`) | same | "Based in Toronto" pulse only |
 | `--inverse-bg` / `--inverse-fg` | cream / ink | ink / cream | contact panel, open accordion row, alternate stack cards |
 | `--radius-card` | `1.25rem` | same | cards, panel |
 | `--gutter` | `clamp(1.25rem, 3vw, 2.5rem)` | same | page side padding |
 | `--section-y` | `clamp(5rem, 11vw, 12rem)` | same | section top padding |
 
-Contrast rule: `--accent-hot` is used only for type at 24 px and above and for decoration.
-Smaller accent text uses `--accent-ink`. Each pair gets checked against WCAG AA in phase 1.
+**Accent: lavender (your choice).** The accent stays the site's existing `--brand`
+lavender, so the token name and the DBS Labs tie are unchanged. The reference's red-orange
+and lime are not used. Stack cards alternate between ink, cream and a deep lavender
+surface (`#1B1630` dark, `#E3DEF6` light) where the template uses orange and navy.
 
-The current lavender tokens (`--brand`, `--violet-hue`, `--orchid`, `--indigo-hue`,
-`--glow`, `--gradient-text`) are retired once nothing uses them (phase 9). See open
-question 2 if the lavender should stay as the accent.
+Contrast: `#A196EC` on `#0D0C0A` is about 8:1, and `#6D4FD8` on `#EEE7D8` is about 5:1, so
+lavender text passes AA at every size and needs no separate small-text token. Phase 1
+verifies each pair with a contrast checker.
+
+Warm cream next to a cool lavender can look muddy. Phase 1 screenshots decide between the
+warm neutrals above and slightly cooler ones (for example ink `#0C0C0E`, cream
+`#ECEAF0`) before anything else builds on them.
+
+The other lavender extras (`--violet-hue`, `--orchid`, `--indigo-hue`, `--glow`,
+`--gradient-text`) are retired once nothing uses them (phase 9).
 
 ### Type
 
@@ -406,9 +418,22 @@ go dark-only like the reference, see open question 3.
 - Focus rings: 2 px accent outline with offset on every interactive element.
 - Targets are at least 44 px. Contrast: see the token rule in section 4. The existing
   `prefers-contrast: more` and `prefers-reduced-transparency` blocks stay, adapted.
-- Not ported from the template: the custom cursor (it hides the system cursor and adds
-  nothing for keyboard users), smooth-scroll hijacking, and the counter preloader. The
-  existing Suspense `Preloader` is restyled instead. See open question 4.
+- The template extras you chose (custom cursor, counter preloader, smooth scroll) are
+  ported with these guards:
+  - **Custom cursor** (`CursorFollower`): only on `(hover: hover) and (pointer: fine)`.
+    The native cursor stays visible over text inputs, textareas and selectable prose. The
+    follower is `aria-hidden` and `pointer-events: none`. It is off under reduced motion
+    and `forced-colors`, where the native cursor returns.
+  - **Counter preloader**: first visit per browser session only (`sessionStorage`), capped
+    at about 1.2 s, rendered as an overlay above content that is already painting
+    underneath (so it never delays the real render). Skipped under reduced motion.
+    `aria-hidden`, with `aria-busy` on `<main>` while it shows. Separate from the Suspense
+    `Preloader`, which is restyled to match.
+  - **Smooth scroll**: Lenis (about 3 KB, the only new dependency in the plan). It drives
+    native scroll, so `position: sticky`, framer `useScroll`, keyboard scrolling and
+    find-in-page keep working. The router's scroll-to-top on navigation calls
+    `lenis.scrollTo(0, { immediate: true })`; hash links go through Lenis. Off under
+    reduced motion and on touch devices, where native momentum scroll is better.
 
 ## 9. Reduced motion
 
@@ -420,6 +445,7 @@ With `prefers-reduced-motion: reduce` (framer `useReducedMotion` plus the CSS me
 - CountUp shows the final value.
 - The typed line shows the full text.
 - The accordion opens without height animation.
+- No custom cursor, no counter preloader, no Lenis (native scrolling).
 
 ## 10. Must keep working (checked every phase)
 
@@ -452,24 +478,25 @@ section 10 checks.
 | 6 | **Portfolio** | list, case study header and footer, `case-study.css` rewrite | check all 7 studies by eye |
 | 7 | **Blog** | list, post, prose styles, BlogNavbar | check a code-heavy ML post and a security post |
 | 8 | **Contact** | page and form restyle | send one test submission through Formspree |
-| 9 | **Cleanup and QA** | delete `BentoCard`, `SectionHeading` and the dead CSS and tokens; axe and Lighthouse pass (a11y ≥ 95, CLS < 0.05); 320 px sweep; reduced-motion sweep; update `docs/preview.jpg` | — |
+| 9 | **Template extras** | `CursorFollower`, counter preloader, Lenis smooth scroll, back-to-top button, all with the section 8 guards | Kept in its own PR so it can be reviewed, measured (INP and LCP before and after) and reverted on its own |
+| 10 | **Cleanup and QA** | delete `BentoCard`, `SectionHeading` and the dead CSS and tokens; axe and Lighthouse pass (a11y ≥ 95, CLS < 0.05); 320 px sweep; reduced-motion sweep; update `docs/preview.jpg` | — |
 
-Phases 5–8 depend only on 1–2, so they can run in parallel once chrome lands. Phases 3–4
+Phases 5–9 depend only on 1–2, so they can run in parallel once chrome lands. Phases 3–4
 are the landing page and go in order.
 
-## 12. Open questions
+## 12. Decisions
 
-1. **Licence**: do you hold a Vespra licence? (Default: no, recreate in our own code, as
-   in section 1.)
-2. **Accent colour**: switch to the reference's hot red-orange (plus a lime for status),
-   or keep the current lavender as the single accent? The lavender currently ties the site
-   to the DBS Labs look. (Default: red-orange.)
-3. **Light mode**: keep the toggle with a cream light theme, or go dark-only like the
-   reference? (Default: keep it.)
-4. **Template extras**: skip the custom cursor, smooth scroll and counter preloader?
-   (Default: skip all three.)
-5. **Header**: OK to replace the floating pill header merged recently with the top bar
-   and full-screen menu?
-6. **No-content sections**: confirm dropping the testimonials, service prices and skill
-   percentages rather than writing new copy. If you want a testimonials section, supply
-   the quotes.
+Answered:
+1. **Licence**: you hold one. We follow the template closely but build it in our own
+   components, with no demo content (section 1).
+2. **Accent**: keep the lavender `--brand` as the only accent (section 4).
+3. **Light mode**: keep the toggle; light mode is a cream canvas with ink text (section 7).
+4. **Template extras**: include the custom cursor, counter preloader and smooth scroll,
+   with the guards in section 8, in their own phase 9.
+
+Still open (the plan proceeds with these defaults unless you say otherwise):
+5. **Header**: the top bar and full-screen menu replace the floating pill header merged
+   recently.
+6. **No-content sections**: testimonials, service prices and skill percentages are left
+   out rather than filled with new copy. If you want a testimonials section, supply the
+   quotes.

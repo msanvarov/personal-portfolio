@@ -1,7 +1,5 @@
 @import 'tailwindcss';
-@import 'tw-animate-css';
-@import 'shadcn/tailwind.css';
-@plugin "@tailwindcss/typography";
+@import './vespra.css';
 
 /* MDX case studies are authored as raw markup in content/, so Tailwind must
    scan them too (legacy class names are styled in case-study.css). */
@@ -9,168 +7,47 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Tailwind and shadcn read the Vespra tokens (see vespra.css), so utilities
+   like bg-background or text-muted-foreground follow the template palette
+   and the light/dark switch. */
 @theme inline {
-  /* Apple system type first (SF Pro on Apple devices), Inter elsewhere. */
-  --font-sans:
-    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Helvetica Neue',
-    ui-sans-serif, system-ui, sans-serif;
-  --font-heading:
-    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter',
-    'Helvetica Neue', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'New York', ui-serif, 'Instrument Serif', Georgia, serif;
-  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+  --font-sans: var(--f-grot);
+  --font-heading: var(--f-grot);
+  --font-serif: var(--f-serif);
+  --font-mono: var(--f-mono);
 
-  --color-brand: var(--brand);
-  --color-brand-foreground: var(--brand-foreground);
-  --color-brand-soft: var(--brand-soft);
-  --color-violet-hue: var(--violet-hue);
-  --color-orchid: var(--orchid);
-  --color-indigo-hue: var(--indigo-hue);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
-  --color-background: var(--background);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-sun: var(--sun);
 
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-  --radius-bento: 1.5rem;
+  --color-brand: var(--sun);
+  --color-ring: var(--sun);
+  --color-input: var(--line);
+  --color-border: var(--line);
+  --color-destructive: #ff6b6b;
+  --color-accent-foreground: var(--paper);
+  --color-accent: var(--ink-3);
+  --color-muted-foreground: var(--mute);
+  --color-muted: var(--ink-3);
+  --color-secondary-foreground: var(--paper);
+  --color-secondary: var(--ink-3);
+  --color-primary-foreground: var(--ink);
+  --color-primary: var(--sun);
+  --color-popover-foreground: var(--paper);
+  --color-popover: var(--ink-2);
+  --color-card-foreground: var(--paper);
+  --color-card: var(--ink-2);
+  --color-foreground: var(--paper);
+  --color-background: var(--ink);
 
-  /* Apple's standard "ease out" curve for short CSS transitions. */
-  --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
-
-  --animate-marquee: marquee var(--marquee-duration, 36s) linear infinite;
-  --animate-marquee-reverse: marquee var(--marquee-duration, 36s) linear
-    infinite reverse;
-  --animate-caret: caret 1s steps(1) infinite;
-
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
-  @keyframes caret {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0;
-    }
-  }
-}
-
-/* Light — Apple light surfaces; purple is an accent, not the theme. */
-:root {
-  --brand: #6d4fd8;
-  --brand-foreground: #ffffff;
-  --brand-soft: #efeef3;
-  --violet-hue: #a99ff0;
-  --orchid: #b072e0;
-  --indigo-hue: #5b5bd6;
-  --background: #f5f5f7;
-  --foreground: #1d1d1f;
-  --card: #ffffff;
-  --card-foreground: #1d1d1f;
-  --popover: #ffffff;
-  --popover-foreground: #1d1d1f;
-  --primary: #6d4fd8;
-  --primary-foreground: #ffffff;
-  --secondary: #f2f2f5;
-  --secondary-foreground: #1d1d1f;
-  --muted: #f2f2f5;
-  --muted-foreground: #6e6e73;
-  --accent: #f0eef7;
-  --accent-foreground: #4c3a9e;
-  --destructive: #e5484d;
-  --border: rgb(0 0 0 / 0.07);
-  --input: rgb(0 0 0 / 0.1);
-  --ring: #6d4fd8;
-  --radius: 0.75rem;
-
-  --bento-edge: rgb(0 0 0 / 0.06);
-  --bento-edge-hi: rgb(0 0 0 / 0.16);
-  --bento-sheen: rgb(0 0 0 / 0.015);
-  --tile-shadow:
-    0 1px 2px rgb(0 0 0 / 0.04), 0 10px 30px -12px rgb(0 0 0 / 0.1);
-  --tile-shadow-hover:
-    0 2px 4px rgb(0 0 0 / 0.05), 0 22px 44px -18px rgb(0 0 0 / 0.18);
-  --chip: #f4f4f6;
-  --gradient-text: linear-gradient(
-    120deg,
-    #1d1d1f 0%,
-    #3a3a44 55%,
-    #6d4fd8 115%
-  );
-  --glow: rgb(109 79 216 / 0.07);
-  --material: rgb(245 245 247 / 0.72);
-}
-
-/* Dark (default) — near-black canvas, graphite tiles, a lavender accent. */
-.dark {
-  --brand: #a196ec;
-  --brand-foreground: #0b0618;
-  --brand-soft: #1b1b21;
-  --violet-hue: #c9c2f5;
-  --orchid: #d6a8f0;
-  --indigo-hue: #818cf8;
-  --background: #050506;
-  --foreground: #f5f5f7;
-  --card: #0e0e11;
-  --card-foreground: #f5f5f7;
-  --popover: #141418;
-  --popover-foreground: #f5f5f7;
-  --primary: #a196ec;
-  --primary-foreground: #0b0618;
-  --secondary: #17171c;
-  --secondary-foreground: #f5f5f7;
-  --muted: #17171c;
-  --muted-foreground: #8e8e96;
-  --accent: #1b1b21;
-  --accent-foreground: #e4e0fb;
-  --destructive: #ff6369;
-  --border: rgb(255 255 255 / 0.07);
-  --input: rgb(255 255 255 / 0.1);
-  --ring: #a196ec;
-
-  --bento-edge: rgb(255 255 255 / 0.06);
-  --bento-edge-hi: rgb(255 255 255 / 0.16);
-  --bento-sheen: rgb(255 255 255 / 0.02);
-  --tile-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.04), 0 0 0 1px rgb(255 255 255 / 0.05);
-  --tile-shadow-hover:
-    inset 0 1px 0 rgb(255 255 255 / 0.07), 0 0 0 1px rgb(255 255 255 / 0.12),
-    0 20px 50px -24px rgb(0 0 0 / 0.6);
-  --chip: #151518;
-  --gradient-text: linear-gradient(
-    120deg,
-    #ffffff 0%,
-    #d9d9de 50%,
-    #b3abef 115%
-  );
-  --glow: rgb(161 150 236 / 0.07);
-  --material: rgb(5 5 6 / 0.7);
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: var(--radius-sm);
+  --radius-xl: var(--radius);
 }
 
 @layer base {
@@ -178,361 +55,23 @@
     @apply border-border outline-ring/50;
   }
   html {
-    @apply font-sans antialiased;
     color-scheme: light;
-    -webkit-text-size-adjust: 100%;
   }
   html.dark {
     color-scheme: dark;
   }
   body {
-    @apply min-h-dvh bg-background text-foreground;
-    overflow-x: clip;
-    text-rendering: optimizeLegibility;
-    letter-spacing: -0.003em;
-    /* Ease light↔dark changes instead of a hard brightness jump. */
+    min-height: 100dvh;
     transition:
-      background-color 300ms var(--ease-apple),
-      color 300ms var(--ease-apple);
-  }
-  /* Apple-style tracking: tighter as type grows. */
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    @apply font-heading;
-    font-weight: 600;
-  }
-  h1 {
-    letter-spacing: -0.035em;
-    line-height: 1.05;
-  }
-  h2 {
-    letter-spacing: -0.025em;
-    line-height: 1.1;
-  }
-  h3 {
-    letter-spacing: -0.018em;
-    line-height: 1.2;
-  }
-  h4,
-  h5,
-  h6 {
-    letter-spacing: -0.01em;
-  }
-  ::selection {
-    background: rgb(161 150 236 / 0.3);
-  }
-  /* Content JSON uses this class inside inline HTML snippets. */
-  .text-primary-color {
-    color: var(--brand);
-  }
-}
-
-@layer components {
-  /* Bento tile: a quiet surface with a hairline edge; hover adds a soft
-     lavender lift. Motion is handled by BentoCard (springs). */
-  .bento {
-    position: relative;
-    isolation: isolate;
-    border-radius: var(--radius-bento);
-    background:
-      radial-gradient(120% 80% at 50% 0%, var(--bento-sheen), transparent 60%),
-      var(--card);
-    color: var(--card-foreground);
-    box-shadow: var(--tile-shadow);
-    transition: box-shadow 400ms var(--ease-apple);
-  }
-  .bento:hover {
-    box-shadow: var(--tile-shadow-hover);
-  }
-
-  /* Inset tile used inside bento cards (stats, icon wells, chips). */
-  .bento-well {
-    border-radius: calc(var(--radius-bento) - 0.5rem);
-    background: var(--chip);
-    box-shadow: inset 0 0 0 1px var(--bento-edge);
-  }
-
-  /* Small rounded chip with an icon square, as used across tiles. */
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    border-radius: 0.85rem;
-    background: var(--chip);
-    box-shadow: inset 0 0 0 1px var(--bento-edge);
-    padding: 0.4rem 0.75rem 0.4rem 0.4rem;
-    font-size: 0.875rem;
-    color: var(--foreground);
-    white-space: nowrap;
-  }
-  .chip-icon {
-    display: grid;
-    place-items: center;
-    width: 1.75rem;
-    height: 1.75rem;
-    border-radius: 0.55rem;
-    background: var(--brand-soft);
-    color: color-mix(in oklab, var(--foreground) 75%, transparent);
-    box-shadow: inset 0 0 0 1px var(--bento-edge);
-    font-size: 1rem;
-  }
-
-  /* Lavender call-to-action with a soft inner highlight and glow. */
-  .btn-brand {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    border-radius: 0.9rem;
-    background: linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--brand) 85%, white),
-      var(--brand)
-    );
-    color: var(--brand-foreground);
-    font-weight: 600;
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.3),
-      0 6px 16px -10px var(--brand);
-    transition:
-      transform 160ms var(--ease-apple),
-      box-shadow 300ms var(--ease-apple),
-      filter 200ms;
-  }
-  .btn-brand:hover {
-    filter: brightness(1.06);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.35),
-      0 10px 22px -12px var(--brand);
-  }
-  .btn-brand:active {
-    transform: scale(0.97);
-    transition-duration: 80ms;
-  }
-
-  .btn-quiet {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    border-radius: 0.9rem;
-    background: var(--chip);
-    box-shadow: inset 0 0 0 1px var(--bento-edge);
-    color: var(--foreground);
-    font-weight: 500;
-    transition:
-      transform 160ms var(--ease-apple),
-      background-color 200ms,
-      box-shadow 300ms;
-  }
-  .btn-quiet:hover {
-    box-shadow: inset 0 0 0 1px var(--bento-edge-hi);
-  }
-  .btn-quiet:active {
-    transform: scale(0.97);
-    transition-duration: 80ms;
-  }
-
-  .text-gradient {
-    background: var(--gradient-text);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  /* Translucent chrome (Apple material). */
-  .material {
-    background: var(--material);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-    backdrop-filter: saturate(180%) blur(20px);
-  }
-
-  .mask-fade-x {
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 14%,
-      #000 86%,
-      transparent
-    );
-  }
-  .mask-fade-b {
-    mask-image: linear-gradient(to bottom, #000 60%, transparent);
-  }
-}
-
-@property --beam-angle {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@layer components {
-  /* ── In-tile motion ─────────────────────────────────────────────── */
-
-  /* Cursor spotlight inside tiles (desktop pointers only). BentoCard sets
-   --mx/--my on pointer move. */
-  @media (hover: hover) and (pointer: fine) {
-    .bento::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      /* Below the content but above the tile's own background (.bento isolates). */
-      z-index: -1;
-      pointer-events: none;
-      border-radius: inherit;
-      opacity: 0;
-      transition: opacity 500ms var(--ease-apple);
-      background: radial-gradient(
-        380px circle at var(--mx, 50%) var(--my, 0%),
-        var(--glow),
-        transparent 60%
-      );
-    }
-    .bento:hover::after {
-      opacity: 1;
-    }
-  }
-  /* No z-index here: it would make each child a stacking context and trap
-     inner links (z-20) under the tile-wide link overlay (z-10). */
-  .bento > * {
-    position: relative;
-  }
-
-  /* A light beam that travels around a tile's border. */
-  .beam::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    border-radius: inherit;
-    padding: 1.5px;
-    background: conic-gradient(
-      from var(--beam-angle),
-      transparent 0deg 260deg,
-      color-mix(in oklab, var(--foreground) 55%, transparent) 315deg,
-      var(--brand) 340deg,
-      transparent 360deg
-    );
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    animation: beam 7s linear infinite;
-  }
-  @keyframes beam {
-    to {
-      --beam-angle: 360deg;
-    }
-  }
-
-  /* Periodic light sweep across the lavender buttons. */
-  .btn-brand {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-  }
-  .btn-brand::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(
-      105deg,
-      transparent 35%,
-      rgb(255 255 255 / 0.45) 50%,
-      transparent 65%
-    );
-    transform: translateX(-120%);
-    animation: shine 4.5s var(--ease-apple) infinite;
-  }
-  @keyframes shine {
-    0%,
-    55% {
-      transform: translateX(-120%);
-    }
-    85%,
-    100% {
-      transform: translateX(120%);
-    }
-  }
-
-  /* Slowly shifting gradient for big numbers. */
-  .text-gradient-pan {
-    background-size: 220% 100%;
-    animation: pan 8s ease-in-out infinite alternate;
-  }
-  @keyframes pan {
-    from {
-      background-position: 0% 50%;
-    }
-    to {
-      background-position: 100% 50%;
-    }
-  }
-
-  /* Spinning conic ring (e.g. around the contact icon). */
-  .ring-spin {
-    position: relative;
-  }
-  .ring-spin::before {
-    content: '';
-    position: absolute;
-    inset: -3px;
-    border-radius: 9999px;
-    background: conic-gradient(
-      from var(--beam-angle),
-      var(--brand),
-      var(--orchid),
-      transparent 60%,
-      var(--brand)
-    );
-    -webkit-mask: radial-gradient(
-      farthest-side,
-      transparent calc(100% - 2px),
-      #000 calc(100% - 1.5px)
-    );
-    mask: radial-gradient(
-      farthest-side,
-      transparent calc(100% - 2px),
-      #000 calc(100% - 1.5px)
-    );
-    animation: beam 3s linear infinite;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
-  .animate-marquee-reverse,
-  .animate-caret,
-  .beam::before,
-  .btn-brand::after,
-  .text-gradient-pan,
-  .ring-spin::before {
-    animation: none !important;
-  }
-  .beam::before,
-  .btn-brand::after {
-    display: none;
+      background-color 300ms var(--ease),
+      color 300ms var(--ease);
   }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .material {
-    background: var(--background);
+  .hdr.is-scrolled {
+    background: var(--ink);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-  }
-}
-
-@media (prefers-contrast: more) {
-  .bento {
-    box-shadow: 0 0 0 1px var(--foreground);
   }
 }

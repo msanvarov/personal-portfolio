@@ -1,20 +1,17 @@
-import { BentoCard, TileHeader } from '@/components/bento/BentoCard';
 import { Layout } from '@/components/layout/Layout.component';
-import { Reveal, StaggerItem, StaggerList } from '@/components/motion/Reveal';
-import { ProfileContactCredentialsRow } from '@/components/pages/ProfileContactCredentialsRow';
-import { Timeline } from '@/components/pages/Timeline';
-import { SectionHeading } from '@/components/SectionHeading';
+import { EduCols, RolesAccordion } from '@/components/vespra/blocks';
+import { MAIL, PROFILES } from '@/components/vespra/site';
+import { Clock, Fill, SHead, Words } from '@/components/vespra/primitives';
 import { en } from '@/i18n';
 import { breadcrumbLd, personLd, Seo } from '@/utils/seo';
-import { BriefcaseBusiness, GraduationCap } from 'lucide-react';
+import { Link } from '@tanstack/react-router';
 
-const presentRoles = en.bio.experience.experience.filter((e) =>
-  e.date.includes('Present'),
-);
+const { bio, experience, education, credentials } = en.bio;
+const present = experience.experience.filter((e) => /present/i.test(e.date));
 
 const BioPage = () => {
   return (
-    <Layout>
+    <Layout title="Bio">
       <Seo
         title="Bio"
         description="The story behind Sal Anvarov — full stack developer and Co-founder of Cleanlist.ai. Education, work history, and the path from CS undergrad to building AI-powered B2B tooling."
@@ -28,91 +25,109 @@ const BioPage = () => {
           ]),
         ]}
       />
-      <SectionHeading>{en.bio.bio.details.heading}</SectionHeading>
+      <section className="phero">
+        <nav className="phero__crumb mono" aria-label="Breadcrumb">
+          <Link to="/">Home</Link> <span aria-hidden="true">/</span> <span>{bio.details.heading}</span>
+        </nav>
+        <h1 className="phero__title" data-inview="">
+          <Words text={bio.details.name.split(' ')[0]} />{' '}
+          <span className="it">
+            <Words text={`${bio.details.name.split(' ').slice(1).join(' ')}.`} start={1} />
+          </span>
+        </h1>
+        <div className="phero__foot">
+          <span className="mono muted">({bio.details.heading}) — Toronto, Canada</span>
+          <p className="lead">{en.landing.bio.caption}</p>
+        </div>
+      </section>
 
-      <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-12">
-        <BentoCard className="p-2 md:col-span-5">
-          <div className="relative aspect-square overflow-hidden rounded-[calc(var(--radius-bento)-0.5rem)] bg-gradient-to-br from-[#e6e3f1] via-[#b9b2dc] to-[#6f6896]">
-            <div
-              aria-hidden
-              className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_30%,rgb(255_255_255/0.35),transparent_70%)]"
-            />
-            <img
-              src={en.bio.bio.media}
-              alt="bio"
-              className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-[var(--ease-apple)] group-hover:scale-105"
-            />
+      <section className="section wrap manifesto">
+        <div className="manifesto__label mono muted">
+          (01) — {bio.details.heading}
+          <b>The short version.</b>
+        </div>
+        <Fill className="about-fill" parts={[bio.details.description]} />
+      </section>
+
+      <section className="section wrap grid grid-cols-1 items-end gap-[clamp(30px,5vw,80px)] lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="h5wrap w-full max-w-[460px]" data-reveal="">
+          <div className="h5portrait" style={{ background: 'linear-gradient(180deg, var(--sun-p), var(--sun))' }}>
+            <img className="ph object-contain object-bottom" src={bio.media} alt={bio.details.name} />
           </div>
-        </BentoCard>
+        </div>
+        <div className="h5facts" data-reveal="">
+          <div>
+            <span className="mono muted">Based in</span>
+            <b>
+              Toronto{' '}
+              <span className="it">
+                <Clock format="h12" />
+              </span>
+            </b>
+          </div>
+          {present.map((r) => (
+            <div key={r.company}>
+              <span className="mono muted">Currently</span>
+              <b>
+                {r.title}, <span className="it">{r.company}</span>
+              </b>
+            </div>
+          ))}
+          <div>
+            <span className="mono muted">Say hello</span>
+            <b>
+              <a className="ulink" href={`mailto:${MAIL}`}>
+                {MAIL}
+              </a>
+            </b>
+          </div>
+        </div>
+      </section>
 
-        <BentoCard
-          delay={0.08}
-          className="beam flex flex-col justify-center p-5 sm:p-8 md:col-span-7 md:p-10"
-        >
-          <h2 className="text-gradient pb-1 text-4xl font-semibold md:text-5xl">
-            {en.bio.bio.details.name}
-          </h2>
-          <Reveal delay={0.15}>
-            <p className="mt-3 max-w-prose text-base leading-relaxed text-muted-foreground md:text-lg">
-              {en.bio.bio.details.description}
-            </p>
-          </Reveal>
-          <StaggerList className="mt-5 flex flex-wrap gap-2">
-            {presentRoles.map((role) => (
-              <StaggerItem
-                key={role.company}
-                className="chip whitespace-normal py-1.5 pl-2.5 text-[0.8rem] text-muted-foreground"
-              >
-                <BriefcaseBusiness className="size-3.5 shrink-0 text-brand" />
-                <span>
-                  <span className="text-foreground">{role.title}</span> ·{' '}
-                  {role.company}
-                </span>
-              </StaggerItem>
-            ))}
-          </StaggerList>
-        </BentoCard>
+      <section className="section wrap">
+        <SHead
+          lead={experience.heading}
+          meta={
+            <>
+              <span>(02) — Recent roles</span>
+              <Link to="/credentials" className="c-paper ulink">
+                Full résumé ↗
+              </Link>
+            </>
+          }
+        />
+        <RolesAccordion roles={experience.experience} />
+      </section>
 
-        <BentoCard className="p-4 sm:p-6 md:col-span-6">
-          <TileHeader
-            align="start"
-            icon={<BriefcaseBusiness />}
-            caption={`${en.bio.experience.experience.length} roles`}
-            title={en.bio.experience.heading}
-          />
-          <Timeline
-            className="mt-5"
-            items={en.bio.experience.experience.map((item) => ({
-              date: item.date,
-              title: item.title,
-              subtitle: item.company,
-            }))}
-          />
-        </BentoCard>
-
-        <BentoCard delay={0.08} className="p-4 sm:p-6 md:col-span-6">
-          <TileHeader
-            align="start"
-            icon={<GraduationCap />}
-            caption={`${en.bio.education.education.length} programs`}
-            title={en.bio.education.heading}
-          />
-          <Timeline
-            className="mt-5"
-            items={en.bio.education.education.map((item) => ({
-              date: item.date,
-              title: item.degree,
-              subtitle: item.university,
-            }))}
-          />
-        </BentoCard>
-      </div>
-
-      <ProfileContactCredentialsRow
-        credentials={en.bio.credentials}
-        contact={en.bio.contact}
-        profiles={en.bio.profiles}
+      <EduCols
+        cols={[
+          {
+            heading: education.heading,
+            items: education.education.map((e) => ({ title: e.degree, sub: e.university, y: e.date })),
+          },
+          {
+            heading: 'Profiles',
+            items: PROFILES.map((p) => ({
+              title: p.label,
+              sub: p.href.replace(/^https?:\/\//, ''),
+              y: (
+                <a href={p.href} target="_blank" rel="noreferrer noopener" aria-label={`${p.label} profile`}>
+                  ↗
+                </a>
+              ),
+            })),
+          },
+        ]}
       />
+
+      <Link to="/credentials" className="next-proj">
+        <span className="mono muted">
+          {credentials.heading} — {credentials.caption}
+        </span>
+        <span className="next-proj__t block">
+          Credentials <span className="it">→</span>
+        </span>
+      </Link>
     </Layout>
   );
 };

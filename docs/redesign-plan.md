@@ -1,6 +1,6 @@
 # Redesign plan: editorial "Vespra-style" remake
 
-Status: **approved.** Phase 1 (foundations) done; phases 2–10 not started.
+Status: **implemented in one PR** (you asked for all phases together). See section 0 for how the build differs from the phased plan below.
 
 Reference: the Vespra template, home 5 (faton.works/html/vespra/Template/home-5.html).
 Baseline: `master` at 501f87d, which already includes #358 (Built in public refocused on
@@ -11,6 +11,33 @@ bio and credentials line, contact detail, open-source project and link that exis
 stays, and every URL stays the same.
 
 ---
+
+
+## 0. As built
+
+You asked for every phase in one PR and supplied the template source, so the
+build took a more direct route than the phases in section 11:
+
+- **Template code, ported under your licence.** `src/styles/vespra.css` is the
+  template's `vespra.css` (sections used by home 5 and the inner pages), with
+  theme-aware tokens and unused rules pruned (111 KB → 60 KB). `src/lib/vespra.ts`
+  ports the behaviours from `vespra.js` (header hide/shrink, custom cursor,
+  inertia smooth scroll, reveal, count-ups, scroll text fill, stacking cards,
+  spotlight, button fill). React components in `src/components/vespra/` render the
+  markup the template's JS would have produced (split words, letters, roll labels,
+  rotating words, marquees), so the CSS applies unchanged.
+- **No demo content.** Every word and image is Sal's. Testimonials, prices and
+  skill percentages are left out; rings show years of use.
+- **Smooth scroll uses the template's own wheel inertia**, not Lenis, so there is
+  no new dependency.
+- **Light mode** swaps ink and paper, so cream surfaces (footer, open accordion
+  row, paper cards) become ink. The accent is lavender in both themes.
+- **Removed:** the bento components, framer-motion, lucide-react, redux (+persist),
+  class-variance-authority, tw-animate-css, @tailwindcss/typography and the unused
+  shadcn primitives.
+- **Unchanged:** routes, `<Seo>` literals, prerendered HTML, RSS, sitemap,
+  llms.txt and llms-full.txt (byte-identical to master), Formspree, Disqus,
+  Calendly, analytics.
 
 ## 1. Licensing
 

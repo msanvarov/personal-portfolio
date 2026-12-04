@@ -154,8 +154,8 @@
   .hdr.is-hidden { transform: translateY(-100%); }
   .hdr__logo { display: inline-flex; gap: 10px; align-items: center; font-family: var(--f-mono); font-weight: 800; font-size: 15px; letter-spacing: .02em; }
   .hdr__logo sup { font-size: 9px; }
-  .logo-mark { width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 70% 35%, var(--ink) 52%, var(--sun) 53%); transition: transform .8s var(--ease); flex: none; }
-  .hdr__logo:hover .logo-mark { transform: rotate(-200deg); }
+  .logo-mark { width: 24px; height: 24px; display: block; transition: transform .8s var(--ease); flex: none; }
+  .hdr__logo:hover .logo-mark { transform: rotate(-8deg) scale(1.06); }
   .hdr__nav { display: flex; gap: 26px; justify-content: flex-end; align-items: center; }
   .hdr__nav a { position: relative; display: inline-flex; align-items: flex-start; }
   .hdr__nav a sup { color: var(--sun); font-size: 9px; margin-left: 2px; }

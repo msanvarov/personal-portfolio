@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Sal Anvarov">
+  <rect width="64" height="64" rx="18" fill="#a196ec"/>
+  <g fill="none" stroke="#0c0b09" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M27.4 21A7.5 7.5 0 1 0 20 32 7.5 7.5 0 1 1 12.6 43"/>
+    <path d="M35 45.5 44 18.5 53 45.5"/>
+  </g>
+</svg>

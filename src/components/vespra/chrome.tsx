@@ -69,7 +69,7 @@ export const Header = () => {
     <>
       <header className="hdr">
         <Link to="/" className="hdr__logo" aria-label="Sal Anvarov — home">
-          <i className="logo-mark" aria-hidden="true" />
+          <img className="logo-mark" src="/favicon.svg" alt="" aria-hidden="true" />
           SAL ANVAROV
         </Link>
         <div className="hdr__meta mono">

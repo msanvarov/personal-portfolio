@@ -99,8 +99,6 @@ Vite only exposes variables prefixed with `VITE_` to the client. All integration
 | `VITE_CALENDLY_URL`            | Calendly URL for the "Chat with Sal" popup       |
 | `VITE_SITE_URL`                | Canonical site URL used in OG metadata           |
 
-> No secrets ever ship to the client by design — these are all public IDs intended to be read at runtime by their respective scripts. Still, keep your real `.env.local` out of version control (it is git-ignored).
-
 ---
 
 ### SEO and AI-SEO

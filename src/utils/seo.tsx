@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from '@tanstack/react-router';
+import { personRef, personSchema } from './person';
 
 export const SITE_URL = (
   import.meta.env.VITE_SITE_URL ?? 'https://www.sal-anvarov.com'
@@ -79,51 +80,17 @@ export const Seo = ({
 
 // ---- JSON-LD builders ----------------------------------------------------
 
-export const personLd = () => ({
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Sal Anvarov',
-  alternateName: 'Salimjon Anvarov',
-  url: SITE_URL,
-  image: DEFAULT_OG_IMAGE,
-  jobTitle: 'Full Stack Developer, Founder of DBS Labs & Co-founder of Cleanlist.ai',
-  description:
-    'Full stack developer in Toronto, founder of DBS Labs and co-founder of Cleanlist.ai. Presents at a Toronto Meetup on AI topics — using different AI techniques to build AI-native software.',
-  sameAs: [
-    'https://github.com/msanvarov',
-    'https://linkedin.com/in/sal-anvarov',
-    'https://cleanlist.ai',
-    'https://dbs-labs.ai',
-  ],
-  worksFor: [
-    {
-      '@type': 'Organization',
-      name: 'DBS Labs',
-      url: 'https://dbs-labs.ai',
-    },
-    { '@type': 'Organization', name: 'Cleanlist.ai', url: 'https://cleanlist.ai' },
-  ],
-  knowsAbout: [
-    'TypeScript',
-    'React',
-    'Next.js',
-    'Node.js',
-    'NestJS',
-    'AWS',
-    'GCP',
-    'AI engineering',
-    'Full stack web development',
-  ],
-});
+export const personLd = () => personSchema(SITE_URL);
 
 export const websiteLd = () => ({
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': `${SITE_URL}/#site`,
   name: SITE_NAME,
   url: SITE_URL,
   inLanguage: 'en',
-  author: { '@type': 'Person', name: SITE_NAME, url: SITE_URL },
-  publisher: { '@type': 'Person', name: SITE_NAME, url: SITE_URL },
+  author: personRef(SITE_URL),
+  publisher: personRef(SITE_URL),
 });
 
 export const breadcrumbLd = (
@@ -169,8 +136,8 @@ export const articleLd = ({
   image: image ? [image] : [DEFAULT_OG_IMAGE],
   datePublished: created,
   dateModified: modified ?? created,
-  author: { '@type': 'Person', name: SITE_NAME, url: SITE_URL },
-  publisher: { '@type': 'Person', name: SITE_NAME, url: SITE_URL },
+  author: personRef(SITE_URL),
+  publisher: personRef(SITE_URL),
   articleSection: category,
   keywords: tag,
   inLanguage: 'en',
@@ -203,8 +170,8 @@ export const caseStudyLd = ({
   description,
   url: canonicalFor(path),
   image: image ? [image] : [DEFAULT_OG_IMAGE],
-  author: { '@type': 'Person', name: SITE_NAME, url: SITE_URL },
-  creator: { '@type': 'Person', name: SITE_NAME, url: SITE_URL },
+  author: personRef(SITE_URL),
+  creator: personRef(SITE_URL),
   about: client,
   genre: category,
   dateCreated: created,

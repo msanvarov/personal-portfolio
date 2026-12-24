@@ -19,8 +19,9 @@ import { createElement, type ComponentType } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import * as runtime from 'react/jsx-runtime';
 import remarkGfm from 'remark-gfm';
+import { personRef, personSchema } from '../src/utils/person';
+import { STUDIO } from '../src/utils/studio';
 
-const STUDIO = { name: 'DBS Labs', url: 'https://dbs-labs.ai' };
 const NAME = 'Sal Anvarov';
 
 type Json = Record<string, any>;
@@ -140,43 +141,8 @@ export const prerender = async (
   const studies = await loadDocs(root, 'case-studies');
 
   // ---- shared JSON-LD ---------------------------------------------------
-  const person = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    '@id': `${site}/#sal`,
-    name: NAME,
-    url: `${site}/`,
-    image: defaultImage,
-    jobTitle:
-      'Full Stack Developer, Founder of DBS Labs & Co-founder of Cleanlist.ai',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Toronto',
-      addressCountry: 'CA',
-    },
-    description:
-      'Full stack developer in Toronto, founder of DBS Labs and co-founder of Cleanlist.ai. Presents at a Toronto Meetup on AI topics — using different AI techniques to build AI-native software.',
-    worksFor: [
-      { '@type': 'Organization', name: 'DBS Labs', url: STUDIO.url },
-      {
-        '@type': 'Organization',
-        name: 'Cleanlist.ai',
-        url: 'https://cleanlist.ai',
-      },
-    ],
-    sameAs: [
-      'https://github.com/msanvarov',
-      'https://linkedin.com/in/sal-anvarov',
-      'https://cleanlist.ai',
-      STUDIO.url,
-    ],
-  };
-  const author = {
-    '@type': 'Person',
-    '@id': `${site}/#sal`,
-    name: NAME,
-    url: `${site}/`,
-  };
+  const person = personSchema(site);
+  const author = personRef(site);
   const crumbs = (trail: Array<[string, string]>) => ({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -224,6 +190,7 @@ export const prerender = async (
         {
           '@context': 'https://schema.org',
           '@type': 'WebSite',
+          '@id': `${site}/#site`,
           name: NAME,
           url: `${site}/`,
           inLanguage: 'en',
